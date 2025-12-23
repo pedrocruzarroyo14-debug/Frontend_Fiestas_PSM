@@ -1,0 +1,49 @@
+<!-- formulario.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Compra tu entrada</title>
+  <link rel="stylesheet" href="style/styles.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1><img src="assets/fiestasPSM_logo_2.png"></h1>
+  </header>
+
+  <main class="contenedor-formulario" id="contenedor-fiesta" data-id-fiesta="5">
+
+    <!-- Paso 1: Selección de entradas -->
+    <div class="tarjeta-formulario" id="paso-entradas">
+      <form id="form-seleccion">
+        <label for="cantidad">¿Cuántas entradas quieres comprar?</label>
+        <input type="number" id="cantidad" name="cantidad" min="1" required>
+        <button type="submit">Continuar</button>
+      </form>
+    </div>
+
+    <!-- Paso 2: Formulario de pago (dinámico) -->
+    <div class="tarjeta-formulario" id="paso-formulario" style="display: none;">
+      <form id="formulario-pago">
+        <div id="campos-usuarios"></div>
+        <input type="hidden" id="cantidad-final" name="cantidad">
+        <button type="submit">Comprar</button>
+      </form>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Patrocinadores oficiales:</p>
+    <div class="patrocinadores">
+      <img src="assets/escudorojo.png" alt="Xenostage" class="logo-grande">
+      <!-- <img src="assets/redbull.png" alt="Red Bull"> -->
+    </div>
+    <p>&copy; 2025 Fiestas_PSM. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script src="js/formulario.js"></script>  
+</body>
+</html>
